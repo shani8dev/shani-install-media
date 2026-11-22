@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 - LICENSE file (GPLv3)
 - CHANGELOG.md
 - CONTRIBUTING.md
-- Discord build/promotion notifications (build-ami.yml, notify-discord.yml)
+- Telegram build/promotion notifications (via shani-ci-commons; notify-discord.yml retired)
 - Base-image package-list change detection (`-c` to force rebuild) and
   branch/channel support (`-b`) in build-base-image.sh
 - scripts/build-parallel.sh: build multiple profiles concurrently with flock
@@ -20,7 +20,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Fixed GPG key generation: removed `%no-protection` from keys/create-gpg-keys.sh to require passphrase protection
 - Fixed SSH key generation: added passphrase prompt to keys/create-ssh-keys.sh
-- niri image: dropped 13 Flatpaks that shani-shell's own apps now replace
+- niri image: dropped 21 Flatpaks that shani-shell's own apps now replace (13 + 8)
 
 ### Fixed
 - config.sh no longer skipped creating OUTPUT_DIR/TEMP_DIR/MOK_DIR/GPG_DIR
