@@ -140,6 +140,12 @@ else
     fail "the fetch runs before validate-image.sh" \
          "fetch at ${FETCH_CALL_LINE:-none}, gate at ${GATE_LINE:-none}"
 fi
+if awk '/^_ensure_local_artifact\(\) \{/{flag=1} flag && /mkdir -p "\$\{rel_dir\}"/{found=1} flag && /^}/{exit} END{exit found?0:1}' "$PROMOTE"; then
+    ok "the fetch creates the dated output dir (curl cannot, error 23)"
+else
+    fail "the fetch creates the dated output dir" \
+         "curl --output cannot create cache/output/<profile>/<date>, so a bare runner dies with curl (23)"
+fi
 if grep -q 'Refusing to promote an artifact whose bytes were never verified' "$PROMOTE"; then
     ok "an incomplete fetch aborts the promotion (bytes were never verified)"
 else

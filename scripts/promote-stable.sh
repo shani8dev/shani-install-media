@@ -297,6 +297,10 @@ _ensure_local_artifact() {
     die "${LATEST_RELEASE} is not fully present on this machine (${rel_dir}) and R2 fetching is disabled (--no-r2) — fetch the artifact (and sidecars) first; promote-stable refuses to promote bytes it has not verified locally."
   fi
 
+  # A fresh CI runner has cache/output/<profile>/ but not the dated release dir.
+  # curl --output cannot create the directory and dies with (23) on write, so
+  # make it first — this was the real cause of run 44967348298's failure.
+  mkdir -p "${rel_dir}"
   log "Fetching from R2 (${base}/ — resumable)"
   for f in "${missing[@]}"; do
     if ! curl --fail --location --silent --show-error \
