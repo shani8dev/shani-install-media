@@ -13,10 +13,14 @@ All notable changes to this project will be documented in this file.
   branch/channel support (`-b`) in build-base-image.sh
 - scripts/build-parallel.sh: build multiple profiles concurrently with flock
 - scripts/generate-manifest.sh: SHA256SUMS + manifest.json per dated build
+- `run_in_container.sh` now bind-mounts the sibling `shani-shell` checkout read-only at
+  `/opt/shani-shell` (alongside the other app checkouts), so shani-testbed's boot probes
+  can put shani-shell's bridges into a firmware boot
 
 ### Changed
 - Fixed GPG key generation: removed `%no-protection` from keys/create-gpg-keys.sh to require passphrase protection
 - Fixed SSH key generation: added passphrase prompt to keys/create-ssh-keys.sh
+- niri image: dropped 13 Flatpaks that shani-shell's own apps now replace
 
 ### Fixed
 - config.sh no longer skipped creating OUTPUT_DIR/TEMP_DIR/MOK_DIR/GPG_DIR

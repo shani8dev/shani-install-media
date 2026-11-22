@@ -560,6 +560,11 @@ builder image as every other `build.sh` command — see
 
 The container runs `--privileged --cap-add SYS_ADMIN --device=/dev/fuse` because the build requires loop devices, Btrfs mounts, `arch-chroot`, and Flatpak's FUSE access.
 
+The wrapper also bind-mounts sibling app checkouts read-only at `/opt/<repo>`
+for the test harness. In particular, `../shani-shell/` is mounted at
+`/opt/shani-shell`, so shani-testbed's boot probes can put shani-shell's
+bridges into a firmware boot.
+
 ---
 
 ## GitHub Actions
