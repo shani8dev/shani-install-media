@@ -24,7 +24,6 @@ shani-printer
 shani-scanner
 shani-video
 shani-video-guest
-shani-cassini
 shani-backup
 # shani-chronoa itself depends on the minimal voice stack (shani-piper-tts,
 # shani-piper-voice, shani-whisper-model), so they are not pinned here.
