@@ -1,5 +1,6 @@
 com.vivaldi.Vivaldi
 org.onlyoffice.desktopeditors
+org.keepassxc.KeePassXC
 org.gnome.Connections
 org.gnome.Boxes
 org.gnome.Nibbles
