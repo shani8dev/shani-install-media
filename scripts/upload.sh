@@ -316,7 +316,7 @@ if [[ "${VERIFY_ONLY}" != "true" ]]; then
     # .sha256) stays allowed; anything else needs FORCE_REUPLOAD=1.
     for f in "${OUTPUT_SUBDIR}"/*.zst; do
       [[ -f "$f" ]] || continue
-      [[ "$f" == *flatpakfs.zst || "$f" == *snapfs.zst ]] && continue
+      [[ "$f" == *flatpakfs.zst || "$f" == *snapfs.zst || "$f" == *aimodelsfs.zst ]] && continue
       _pub="https://downloads.shani.dev/${R2_SUBPATH}/$(basename "$f")"
       if curl -fsI --max-time 20 "$_pub" >/dev/null 2>&1; then
         _remote_sum=$(curl -fsS --max-time 20 "${_pub}.sha256" 2>/dev/null | awk '{print $1}')
@@ -333,10 +333,10 @@ if [[ "${VERIFY_ONLY}" != "true" ]]; then
 
     if ls "${OUTPUT_SUBDIR}"/*.zst 1>/dev/null 2>&1; then
       sf_upload "base image" \
-        --exclude="flatpakfs.zst" --exclude="snapfs.zst" \
+        --exclude="flatpakfs.zst" --exclude="snapfs.zst" --exclude="aimodelsfs.zst" \
         "${OUTPUT_SUBDIR}"/*.zst "${REMOTE_SUBPATH}"
       for f in "${OUTPUT_SUBDIR}"/*.zst; do
-        [[ "$f" == *flatpakfs.zst || "$f" == *snapfs.zst ]] && continue
+        [[ "$f" == *flatpakfs.zst || "$f" == *snapfs.zst || "$f" == *aimodelsfs.zst ]] && continue
         r2_upload "$f" "${R2_SUBPATH}"
       done
     else
@@ -352,10 +352,10 @@ if [[ "${VERIFY_ONLY}" != "true" ]]; then
 
     if ls "${OUTPUT_SUBDIR}"/*.zst.asc 1>/dev/null 2>&1; then
       sf_upload "base image signatures" \
-        --exclude="flatpakfs.zst.asc" --exclude="snapfs.zst.asc" \
+        --exclude="flatpakfs.zst.asc" --exclude="snapfs.zst.asc" --exclude="aimodelsfs.zst.asc" \
         "${OUTPUT_SUBDIR}"/*.zst.asc "${REMOTE_SUBPATH}"
       for f in "${OUTPUT_SUBDIR}"/*.zst.asc; do
-        [[ "$f" == *flatpakfs.zst.asc || "$f" == *snapfs.zst.asc ]] && continue
+        [[ "$f" == *flatpakfs.zst.asc || "$f" == *snapfs.zst.asc || "$f" == *aimodelsfs.zst.asc ]] && continue
         r2_upload "$f" "${R2_SUBPATH}"
       done
     else
@@ -364,10 +364,10 @@ if [[ "${VERIFY_ONLY}" != "true" ]]; then
 
     if ls "${OUTPUT_SUBDIR}"/*.zst.sha256 1>/dev/null 2>&1; then
       sf_upload "base image checksums" \
-        --exclude="flatpakfs.zst.sha256" --exclude="snapfs.zst.sha256" \
+        --exclude="flatpakfs.zst.sha256" --exclude="snapfs.zst.sha256" --exclude="aimodelsfs.zst.sha256" \
         "${OUTPUT_SUBDIR}"/*.zst.sha256 "${REMOTE_SUBPATH}"
       for f in "${OUTPUT_SUBDIR}"/*.zst.sha256; do
-        [[ "$f" == *flatpakfs.zst.sha256 || "$f" == *snapfs.zst.sha256 ]] && continue
+        [[ "$f" == *flatpakfs.zst.sha256 || "$f" == *snapfs.zst.sha256 || "$f" == *aimodelsfs.zst.sha256 ]] && continue
         r2_upload "$f" "${R2_SUBPATH}"
       done
     else
@@ -379,10 +379,10 @@ if [[ "${VERIFY_ONLY}" != "true" ]]; then
     # not a warning-worthy condition on its own.
     if ls "${OUTPUT_SUBDIR}"/*.zst.zsync 1>/dev/null 2>&1; then
       sf_upload "base image zsync control file" \
-        --exclude="flatpakfs.zst.zsync" --exclude="snapfs.zst.zsync" \
+        --exclude="flatpakfs.zst.zsync" --exclude="snapfs.zst.zsync" --exclude="aimodelsfs.zst.zsync" \
         "${OUTPUT_SUBDIR}"/*.zst.zsync "${REMOTE_SUBPATH}"
       for f in "${OUTPUT_SUBDIR}"/*.zst.zsync; do
-        [[ "$f" == *flatpakfs.zst.zsync || "$f" == *snapfs.zst.zsync ]] && continue
+        [[ "$f" == *flatpakfs.zst.zsync || "$f" == *snapfs.zst.zsync || "$f" == *aimodelsfs.zst.zsync ]] && continue
         r2_upload "$f" "${R2_SUBPATH}"
       done
     fi
@@ -528,7 +528,7 @@ if [[ "${NO_SF}" == "false" ]]; then
   if [[ "$MODE" == "image" || "$MODE" == "all" ]]; then
     BASE_ZST=""
     for _f in "${OUTPUT_SUBDIR}"/*.zst; do
-      [[ "$_f" == *flatpakfs.zst || "$_f" == *snapfs.zst ]] && continue
+      [[ "$_f" == *flatpakfs.zst || "$_f" == *snapfs.zst || "$_f" == *aimodelsfs.zst ]] && continue
       [[ -f "$_f" ]] && { BASE_ZST="$_f"; break; }
     done
 
