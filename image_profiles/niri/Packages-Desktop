@@ -25,9 +25,9 @@ shani-scanner
 shani-video
 shani-video-guest
 shani-backup
-# shani-chronoa itself depends on the minimal voice stack (shani-piper-tts,
+# shani-chronoa-engine itself depends on the minimal voice stack (shani-piper-tts,
 # shani-piper-voice, shani-whisper-model), so they are not pinned here.
-shani-chronoa
+shani-chronoa-engine
 desktop-entry-hider
 
 # Input methods and OCR data are not pinned here: shani-desktop-niri already
