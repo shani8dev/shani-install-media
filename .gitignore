@@ -67,3 +67,5 @@ test-env/measure/
 # Verification-run evidence (logs, PPM/PNG frames from real boots). Regenerated
 # by re-running the harness; 17 MB of binary frames has no place in history.
 verification-logs/
+.codegraph/
+graphify-out/
