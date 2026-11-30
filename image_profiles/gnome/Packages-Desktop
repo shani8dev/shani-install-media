@@ -28,7 +28,6 @@ shani-backup
 # shani-piper-voice, shani-whisper-model) and shani-link, so they are not
 # pinned here.
 shani-chronoa-engine
-shani-chronoa-gtk
 desktop-entry-hider
 
 # tesseract (via gnome-shell-extension-shani-circle-to-search) depends on the
