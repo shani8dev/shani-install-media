@@ -4,6 +4,10 @@ set $term foot
 exec os-installer
 bindsym $mod+Return exec $term
 bindsym Ctrl+Alt+t exec $term
+# os-installer only offers reboot on its done page; a failed repair never
+# reaches it, and this fullscreen live session has no bar or power button.
+bindsym $mod+Shift+e exec sudo systemctl poweroff
+bindsym $mod+Shift+r exec sudo systemctl reboot
 # the screen reader, on the shortcut GNOME uses: Super+Alt+S starts Orca, and
 # again stops it
 bindsym $mod+Alt+s exec sh -c 'pkill -x orca || orca --replace'
