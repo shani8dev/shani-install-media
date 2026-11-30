@@ -233,7 +233,16 @@ FINAL_CMD="${IMPORT_KEYS_CMD}${USER_CMD}${CHOWN_OUTPUT_CMD}"
 # ---------------------------------------------------------------------------
 SECRETS_ENV_FILE="$(mktemp)"
 chmod 600 "${SECRETS_ENV_FILE}"
-trap 'rm -f "${SECRETS_ENV_FILE}"' EXIT
+# An empty by-label overlay for the container's /dev/disk/by-label. On a host
+# that runs ShaniOS itself, /dev's bind carries the host's OWN shani_boot /
+# shani_root links — under rootless podman they show as nobody-owned, so the
+# harness can neither repoint them nor create its own (the run dies at the
+# first ln -sf), and under rootful docker the harness would silently hijack
+# the host's real labels. Overlaying an empty, invoker-owned dir restores the
+# condition the old Ubuntu dev box gave for free: the harness creates its own
+# links and the host's are never touched.
+EMPTY_BYLABEL_DIR="$(mktemp -d "${TMPDIR:-/tmp}/shani-testbed-bylabel.XXXXXX")"
+trap 'rm -f "${SECRETS_ENV_FILE}"; rm -rf "${EMPTY_BYLABEL_DIR:-}"' EXIT
 {
     echo "GPG_PASSPHRASE=${GPG_PASSPHRASE:-}"
     echo "R2_ACCESS_KEY_ID=${R2_ACCESS_KEY_ID:-}"
@@ -472,6 +481,7 @@ fi
     -v /sys/fs/cgroup:/sys/fs/cgroup \
     -v /lib/modules:/lib/modules:ro \
     -v /dev:/dev \
+    -v "${EMPTY_BYLABEL_DIR}:/dev/disk/by-label" \
     "${MIRROR_HOST_ARGS[@]}" \
     "${X11_FORWARD_ARGS[@]}" \
     "${WAYLAND_FORWARD_ARGS[@]}" \
