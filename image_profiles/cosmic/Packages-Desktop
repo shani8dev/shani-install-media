@@ -24,8 +24,7 @@ shani-video
 shani-video-guest
 shani-cassini
 shani-backup
-# shani-chronoa-engine itself depends on the minimal voice stack (shani-piper-tts,
-# shani-piper-voice, shani-whisper-model) and shani-link, so they are not
-# pinned here.
+# The engine pulls in the terminal client and minimal voice stack.
+# The GTK app and Shani Link are optional on this profile.
 shani-chronoa-engine
 desktop-entry-hider

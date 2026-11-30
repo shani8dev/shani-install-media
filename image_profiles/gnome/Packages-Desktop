@@ -24,10 +24,10 @@ shani-video
 shani-video-guest
 shani-cassini
 shani-backup
-# shani-chronoa-engine itself depends on the minimal voice stack (shani-piper-tts,
-# shani-piper-voice, shani-whisper-model) and shani-link, so they are not
-# pinned here.
-shani-chronoa-engine
+# The GTK app pulls in the engine and terminal client. Shani Link supplies
+# device integration on editions without Shani Shell.
+shani-chronoa-gtk
+shani-link
 desktop-entry-hider
 
 # tesseract (via gnome-shell-extension-shani-circle-to-search) depends on the
