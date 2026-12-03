@@ -4,6 +4,8 @@
 # for a locked-down single-app kiosk session).
 shani-keyring
 shani-settings
+shani-branding
+shani-splash
 shani-core
 shani-deploy
 shani-network

@@ -2,6 +2,8 @@
 # These are installed first, before Desktop and Extras.
 shani-keyring
 shani-settings
+shani-branding
+shani-splash
 shani-core
 shani-network
 shani-storage

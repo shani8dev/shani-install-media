@@ -6,6 +6,8 @@
 # 60-antimicrox-uinput.rules, 80-gamecompatibility.conf).
 shani-keyring
 shani-settings
+shani-branding
+shani-splash
 shani-core
 shani-network
 shani-tools-network

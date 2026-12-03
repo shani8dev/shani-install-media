@@ -1738,6 +1738,14 @@ and "What this does NOT simulate" section there in sync with reality when
 you add or close a testing gap. `AUDIT-HISTORY.md` has the full narrative
 behind every entry in "Audit-verified known issues" above.
 
+- **The `99shanios` dracut module moved to shani-deploy (2026-12-03).** Its
+  source is `shani-deploy/dracut/99shanios/`; the shani-deploy package installs
+  it. Entries in this file that name `99shanios/...` describe its history here.
+  Do not put a copy back into an overlay: overlays are applied after packages
+  and would replace the packaged module (shani-deploy's
+  `tests/test-boot-default-entry-id.sh` fails if one appears). The splash
+  module `99shanios-splash` is likewise shani-splash's.
+
 - **`99shanios/shanios-overlay-etc.sh` applies queued /etc restores
   (2026-11-19).** Before it mounts the /etc overlay it removes, for each line
   of `@data/etc-restore-pending` (written by shani-deploy's

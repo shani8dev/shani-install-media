@@ -324,7 +324,7 @@ fi
 # image's Python/GTK; boot-probes put shani-shell's bridges into a firmware boot)
 # and the four web sites' (`web --site=/opt/<repo>`), read-only at /opt/<repo>.
 # Same optional, no-op-if-missing convention.
-for _repo in shani-cassini shani-chronoa shani-backup shani-shell shani-docs shani-blog shani-website shani-wiki; do
+for _repo in shani-cassini shani-chronoa shani-backup shani-shell shani-splash shani-docs shani-blog shani-website shani-wiki; do
     _dir="$(realpath -m "${HOST_WORK_DIR}/../${_repo}")"
     [[ -d "${_dir}" ]] && TESTBED_MOUNT_ARGS+=(-v "${_dir}:/opt/${_repo}:ro")
 done
